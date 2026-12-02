@@ -1,199 +1,116 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <script>document.documentElement.dataset.slide = new URLSearchParams(location.search).get('slide') || 'cover';</script>
-  <title>Kedai Tuut POS — Portfolio Artwork</title>
-  <style>
-    :root { --ink:#17211e; --forest:#24332e; --orange:#d4572a; --orange-light:#f58b58; --cream:#f5f1e8; --white:#fff; }
-    * { box-sizing:border-box; }
-    html, body { margin:0; padding:0; overflow:hidden; font-family:'Segoe UI',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
-    .canvas { display:none; position:relative; overflow:hidden; isolation:isolate; }
-    html[data-slide="cover"] #cover, html[data-slide="mobile"] #mobile,
-    html[data-slide="cashier"] #cashier, html[data-slide="operations"] #operations,
-    html[data-slide="kitchen"] #kitchen, html[data-slide="linkedin-post"] #linkedin-post,
-    html[data-slide="linkedin-banner"] #linkedin-banner { display:block; }
-    .dribbble { width:1600px; height:1200px; }
-    .dark { color:var(--white); background:var(--ink); }
-    .light { color:var(--ink); background:var(--cream); }
-    .square { width:1200px; height:1200px; }
-    .banner { width:1584px; height:396px; }
-    .grain { position:absolute; inset:0; pointer-events:none; opacity:.35; background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size:48px 48px; }
-    .kicker { color:var(--orange); font-size:22px; font-weight:900; letter-spacing:.2em; text-transform:uppercase; }
-    .dark .kicker { color:#ff986e; }
-    .brand { display:flex; align-items:center; gap:16px; font-size:24px; font-weight:900; letter-spacing:.11em; }
-    .brand-mark { width:19px; height:19px; background:var(--orange-light); border-radius:5px; transform:rotate(18deg); display:inline-block; }
-    .meta { font-size:17px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; opacity:.66; }
-    .accent-bar { width:88px; height:8px; border-radius:99px; background:var(--orange); }
-    .big-title { margin:0; font-size:106px; letter-spacing:-.065em; line-height:.97; font-weight:900; }
-    .subtitle { font-size:29px; line-height:1.38; font-weight:500; }
-    .browser { position:absolute; overflow:hidden; background:#fff; border:1px solid rgba(255,255,255,.6); border-radius:22px; box-shadow:0 36px 80px rgba(0,0,0,.26),0 5px 18px rgba(0,0,0,.1); }
-    .browser .chrome { height:40px; display:flex; align-items:center; gap:9px; padding:0 19px; color:#64736e; background:#f4f5f3; border-bottom:1px solid #dce2de; font-size:14px; font-weight:700; }
-    .browser .dot { width:10px; height:10px; border-radius:50%; background:#cfdbd3; }
-    .browser .dot:first-child { background:#e97a5b; }
-    .browser .dot:nth-child(2) { background:#ebc878; }
-    .browser .dot:nth-child(3) { background:#86b898; }
-    .browser .url { margin-left:16px; background:#fff; border-radius:6px; padding:4px 16px; min-width:255px; text-align:center; color:#8a9690; }
-    .browser .view { position:relative; overflow:hidden; width:100%; height:calc(100% - 40px); }
-    .browser .view img { display:block; width:100%; height:100%; object-fit:cover; object-position:top left; }
-    .phone { position:absolute; overflow:hidden; background:#0e1613; border:9px solid #0e1613; border-radius:44px; box-shadow:0 34px 70px rgba(0,0,0,.28),0 7px 19px rgba(0,0,0,.18); }
-    .phone .screen { width:100%; height:100%; overflow:hidden; background:#fff; border-radius:34px; }
-    .phone img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
-    .chip { display:inline-flex; align-items:center; gap:9px; padding:13px 20px; border-radius:999px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18); color:#fff; font-size:18px; font-weight:700; white-space:nowrap; }
-    .chip:before { content:''; width:9px; height:9px; background:#e8885e; border-radius:50%; }
-
-    /* Dribbble 01 — cover */
-    #cover { background:radial-gradient(circle at 85% 16%,#76442d 0%,transparent 29%),radial-gradient(circle at 9% 94%,#254336 0%,transparent 36%),#17211e; }
-    #cover:after { content:''; position:absolute; width:800px; height:800px; border:2px solid rgba(255,255,255,.09); border-radius:50%; right:-230px; top:190px; }
-    #cover .topbar { position:absolute; top:62px; left:90px; right:90px; display:flex; align-items:center; justify-content:space-between; }
-    #cover h1 { position:absolute; left:88px; top:145px; margin:0; font-size:124px; line-height:.97; letter-spacing:-.075em; font-weight:900; }
-    #cover h1 span { color:#ff9b70; }
-    #cover .subtitle { position:absolute; left:93px; top:395px; margin:0; font-size:31px; color:#dbe6de; }
-    #cover .chips { position:absolute; left:92px; top:472px; display:flex; gap:13px; }
-    #cover .cover-browser { left:83px; top:575px; width:1085px; height:718px; transform:rotate(-2deg); }
-    #cover .cover-phone { left:1193px; top:417px; width:296px; height:650px; transform:rotate(5deg); z-index:3; }
-    #cover .orange-disc { position:absolute; width:470px; height:470px; border-radius:50%; right:-90px; top:510px; background:linear-gradient(135deg,#df6539,#f4b46f); filter:blur(1px); }
-    #cover .signature { position:absolute; right:91px; bottom:57px; font-size:16px; font-weight:800; letter-spacing:.12em; color:#d2dcd4; }
-
-    /* Dribbble 02 — mobile flow */
-    #mobile { background:radial-gradient(circle at 100% 0%,#f9d2b7 0%,transparent 31%),#f5f1e8; }
-    #mobile .grain { opacity:.12; background-image:linear-gradient(#d0c8bb 1px,transparent 1px),linear-gradient(90deg,#d0c8bb 1px,transparent 1px); }
-    #mobile .heading { position:absolute; left:88px; top:72px; }
-    #mobile .heading h1 { margin:28px 0 0; font-size:112px; line-height:1; letter-spacing:-.07em; }
-    #mobile .heading p { margin:26px 0 0; font-size:30px; color:#5d6862; }
-    #mobile .flow-band { position:absolute; left:0; right:0; top:475px; height:420px; background:#e8e7dd; }
-    #mobile .flow-band:before { content:''; position:absolute; top:-55px; right:115px; width:340px; height:340px; border-radius:50%; background:#f2b889; filter:blur(35px); opacity:.5; }
-    #mobile .flow-phone { top:440px; width:255px; height:570px; z-index:2; }
-    #mobile .p1 { left:105px; transform:rotate(-3deg); }
-    #mobile .p2 { left:480px; transform:rotate(2deg); }
-    #mobile .p3 { left:855px; transform:rotate(-2deg); }
-    #mobile .p4 { left:1230px; transform:rotate(3deg); }
-    #mobile .step { position:absolute; top:1044px; width:285px; font-size:24px; font-weight:900; letter-spacing:-.02em; }
-    #mobile .step small { display:block; margin-bottom:11px; color:var(--orange); font-size:16px; letter-spacing:.16em; }
-    #mobile .s1 { left:100px; } #mobile .s2 { left:475px; } #mobile .s3 { left:850px; } #mobile .s4 { left:1225px; }
-
-    /* Dribbble 03 — POS */
-    #cashier { background:radial-gradient(circle at 96% 14%,#ffe0c3 0%,transparent 30%),#f5f1e8; }
-    #cashier .heading { position:absolute; left:86px; top:71px; }
-    #cashier h1 { margin:27px 0 0; font-size:112px; letter-spacing:-.075em; line-height:1; }
-    #cashier .heading p { margin:22px 0 0; color:#637069; font-size:30px; }
-    #cashier .cashier-browser { left:76px; top:389px; width:1180px; height:778px; transform:rotate(-1.3deg); }
-    #cashier .checkout-card { position:absolute; left:963px; top:528px; width:568px; height:466px; overflow:hidden; border:8px solid #fff; border-radius:20px; background-color:#fff; background-image:url('../screenshots/06-pembayaran-kasir.png'); background-repeat:no-repeat; background-size:950px auto; background-position:-193px -62px; box-shadow:0 28px 60px rgba(33,39,34,.27); transform:rotate(2.4deg); }
-    #cashier .float-label { position:absolute; left:1050px; top:1040px; padding:19px 24px; background:var(--ink); color:#fff; border-radius:14px; font-size:22px; font-weight:800; box-shadow:0 16px 28px rgba(0,0,0,.15); transform:rotate(2.4deg); }
-    #cashier .float-label span { color:#ff9b70; }
-
-    /* Dribbble 04 — back office */
-    #operations { background:#eef2ed; }
-    #operations:before { content:''; position:absolute; width:700px; height:700px; border-radius:50%; background:#d7e9dd; top:-360px; right:-120px; }
-    #operations .heading { position:absolute; left:85px; top:75px; }
-    #operations h1 { margin:27px 0 0; font-size:110px; letter-spacing:-.07em; line-height:1; }
-    #operations .heading p { margin:23px 0 0; font-size:30px; color:#5f6d64; }
-    #operations .report-browser { left:77px; top:421px; width:710px; height:485px; }
-    #operations .stock-browser { left:814px; top:421px; width:710px; height:485px; }
-    #operations .caption { position:absolute; top:932px; font-size:25px; font-weight:900; }
-    #operations .caption small { display:block; margin-top:12px; color:#66746b; font-size:18px; font-weight:600; }
-    #operations .c1 { left:82px; } #operations .c2 { left:819px; }
-    #operations .rule { position:absolute; left:80px; right:80px; bottom:93px; height:2px; background:#cfdbd0; }
-    #operations .footer { position:absolute; left:82px; bottom:44px; color:#526057; font-size:18px; font-weight:800; letter-spacing:.1em; }
-
-    /* Dribbble 05 — kitchen */
-    #kitchen { background:radial-gradient(circle at 90% 16%,#275041 0%,transparent 32%),#101523; }
-    #kitchen .grain { opacity:.3; }
-    #kitchen .heading { position:absolute; left:88px; top:72px; }
-    #kitchen h1 { margin:29px 0 0; font-size:102px; max-width:1330px; line-height:1.01; letter-spacing:-.07em; }
-    #kitchen .heading p { margin:27px 0 0; color:#bfcfc6; font-size:29px; }
-    #kitchen .kitchen-browser { left:95px; top:442px; width:1410px; height:647px; box-shadow:0 38px 75px rgba(0,0,0,.4); }
-    #kitchen .footer { position:absolute; left:100px; bottom:48px; display:flex; gap:16px; }
-
-    /* LinkedIn post */
-    #linkedin-post { color:#fff; background:radial-gradient(circle at 90% 17%,#6d3d2c 0%,transparent 34%),#18231e; }
-    #linkedin-post .grain { opacity:.32; }
-    #linkedin-post .post-top { position:absolute; left:70px; right:70px; top:61px; display:flex; justify-content:space-between; align-items:center; }
-    #linkedin-post h1 { position:absolute; left:68px; top:150px; margin:0; font-size:104px; letter-spacing:-.075em; line-height:1; }
-    #linkedin-post h1 span { color:#ff9b70; }
-    #linkedin-post .post-sub { position:absolute; left:73px; top:283px; color:#cbd8cf; font-size:28px; }
-    #linkedin-post .post-browser { left:67px; top:411px; width:823px; height:554px; transform:rotate(-2deg); }
-    #linkedin-post .post-phone { left:871px; top:370px; width:242px; height:534px; transform:rotate(5deg); z-index:2; }
-    #linkedin-post .post-footer { position:absolute; left:72px; right:70px; bottom:77px; display:flex; justify-content:space-between; align-items:center; font-size:20px; font-weight:800; letter-spacing:.08em; }
-    #linkedin-post .post-footer .byline { color:#e3b197; }
-
-    /* LinkedIn profile banner: leave lower-left area clear for profile photo */
-    #linkedin-banner { color:#fff; background:radial-gradient(circle at 1% 96%,#375448 0%,transparent 32%),radial-gradient(circle at 97% 10%,#74412a 0%,transparent 29%),#17211e; }
-    #linkedin-banner .grain { opacity:.23; background-size:34px 34px; }
-    #linkedin-banner:before { content:''; position:absolute; width:405px; height:405px; left:-175px; top:114px; border:2px solid rgba(255,255,255,.13); border-radius:50%; }
-    #linkedin-banner .accent { position:absolute; top:0; bottom:0; left:376px; width:8px; background:#e57847; }
-    #linkedin-banner .copy { position:absolute; left:424px; top:56px; z-index:2; }
-    #linkedin-banner .copy .meta { color:#e9a886; font-size:16px; opacity:1; }
-    #linkedin-banner h1 { margin:20px 0 7px; font-size:69px; line-height:1; letter-spacing:-.06em; }
-    #linkedin-banner p { margin:0; font-size:25px; color:#d7e3dc; }
-    #linkedin-banner .skills { margin-top:31px; display:flex; gap:12px; }
-    #linkedin-banner .skills span { padding:8px 13px; border:1px solid rgba(255,255,255,.25); border-radius:999px; font-size:15px; font-weight:800; color:#f5e4d7; }
-    #linkedin-banner .banner-browser { left:1120px; top:43px; width:405px; height:294px; transform:rotate(5deg); }
-    #linkedin-banner .banner-browser .chrome { height:26px; padding:0 11px; gap:5px; }
-    #linkedin-banner .banner-browser .dot { width:6px; height:6px; }
-    #linkedin-banner .banner-browser .url { display:none; }
-    #linkedin-banner .banner-browser .view { height:calc(100% - 26px); }
-  </style>
+  <title>Kedai Tuut POS · Portfolio</title>
+  <link rel="stylesheet" href="artwork.css">
+  <script src="artwork.js" defer></script>
 </head>
 <body>
-  <section class="canvas dribbble dark" id="cover">
-    <div class="grain"></div><div class="orange-disc"></div>
-    <div class="topbar"><div class="brand"><i class="brand-mark"></i>KEDAI TUUT</div><div class="meta">PRODUCT CASE STUDY / 2026</div></div>
-    <h1>Kedai Tuut<br><span>POS.</span></h1>
-    <p class="subtitle">One workspace for every order.</p>
-    <div class="chips"><span class="chip">QR ordering</span><span class="chip">Point of Sale</span><span class="chip">Kitchen & analytics</span></div>
-    <div class="browser cover-browser"><div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="url">kedai-tuut-pos / cashier</span></div><div class="view"><img src="../screenshots/03-kasir-pos.png" alt="Cashier POS"></div></div>
-    <div class="phone cover-phone"><div class="screen"><img src="../screenshots/05-menu-pelanggan.png" alt="Customer menu"></div></div>
-    <div class="signature">DESIGNED & BUILT BY EKA YAHYA</div>
+  <section class="art" id="cover">
+    <header class="masthead"><span>Product case study</span><span>Designed &amp; built by Eka Yahya</span></header>
+    <h1>Kedai Tuut <em>POS</em></h1>
+    <p class="cover-blurb">QR ordering, checkout and a live kitchen queue for a café.</p>
+    <div class="stage cover-stage arc">
+      <div class="desktop"><div class="chrome"><i></i><i></i><i></i></div><div class="screen" data-screen="pos"></div></div>
+      <div class="phone"><div class="screen" data-screen="menu"></div></div>
+      <p class="frame-caption cashier-caption">Cashier workspace</p>
+      <p class="frame-caption phone-caption">Table QR menu</p>
+    </div>
+    <footer class="footline"><span>QR ordering · Point of sale · Kitchen display · Back office</span><span>PHP · MySQL · JavaScript</span></footer>
   </section>
 
-  <section class="canvas dribbble light" id="mobile">
-    <div class="grain"></div><div class="flow-band"></div>
-    <div class="heading"><div class="kicker">01 / THE CUSTOMER JOURNEY</div><h1>From QR to checkout.</h1><p>Browse, customize, pay and track — right from the table.</p></div>
-    <div class="phone flow-phone p1"><div class="screen"><img src="../screenshots/05-menu-pelanggan.png" alt="Menu"></div></div>
-    <div class="phone flow-phone p2"><div class="screen"><img src="../screenshots/14-opsi-pelanggan.png" alt="Customization"></div></div>
-    <div class="phone flow-phone p3"><div class="screen"><img src="../screenshots/15-keranjang-pelanggan.png" alt="Cart"></div></div>
-    <div class="phone flow-phone p4"><div class="screen"><img src="../screenshots/16-status-pesanan.png" alt="Order status"></div></div>
-    <div class="step s1"><small>01 / SCAN</small>Explore the menu</div><div class="step s2"><small>02 / CHOOSE</small>Make it yours</div>
-    <div class="step s3"><small>03 / ORDER</small>Check out</div><div class="step s4"><small>04 / TRACK</small>Stay in the loop</div>
+  <section class="art" id="mobile">
+    <header class="masthead"><span>Kedai Tuut POS</span><span>Customer experience</span></header>
+    <div class="heading"><h1>Order <em>from the table.</em></h1><p>Guests scan a table QR code and place an order on their phone.</p></div>
+    <div class="stage mobile-stage">
+      <div class="steps">
+        <figure>
+          <div class="phone"><div class="screen" data-screen="menu"></div></div>
+          <figcaption><strong>Browse the menu</strong><p>Categories and product search</p></figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><div class="screen" data-screen="options"></div></div>
+          <figcaption><strong>Customize</strong><p>Options, price changes and notes</p></figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><div class="screen" data-screen="cart"></div></div>
+          <figcaption><strong>Send the order</strong><p>Review the cart and payment method</p></figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><div class="screen" data-screen="status"></div></div>
+          <figcaption><strong>Check the status</strong><p>Order number and payment instructions</p></figcaption>
+        </figure>
+      </div>
+    </div>
+    <footer class="footline"><span>Table QR ordering</span><span>Mobile web · Guest checkout</span></footer>
   </section>
 
-  <section class="canvas dribbble light" id="cashier">
-    <div class="heading"><div class="kicker">02 / THE COUNTER</div><h1>Made for the rush.</h1><p>Fast ordering, flexible payments, clear change.</p></div>
-    <div class="browser cashier-browser"><div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="url">kedai-tuut-pos / point of sale</span></div><div class="view"><img src="../screenshots/03-kasir-pos.png" alt="Cashier interface"></div></div>
-    <div class="checkout-card" role="img" aria-label="Payment dialog screenshot"></div>
-    <div class="float-label">Cash / QRIS <span>→</span> ready to serve</div>
+  <section class="art" id="cashier">
+    <header class="masthead"><span>Kedai Tuut POS</span><span>Cashier workspace</span></header>
+    <div class="heading"><h1>Checkout <em>at the counter.</em></h1><p>Build orders for dine in or takeaway, then take cash or QRIS.</p></div>
+    <div class="stage cash-stage arc">
+      <div class="desktop"><div class="chrome"><i></i><i></i><i></i></div><div class="screen" data-screen="pos"></div></div>
+      <div class="framed payment"><div class="crop" data-crop="payment"></div></div>
+      <p class="frame-caption menu-caption">Product search and an autosaved cart</p>
+      <p class="frame-caption payment-caption">Cash checkout with change</p>
+    </div>
+    <footer class="footline"><span>Point of sale</span><span>Saved drafts · Cash · QRIS</span></footer>
   </section>
 
-  <section class="canvas dribbble light" id="operations">
-    <div class="heading"><div class="kicker">03 / BACK OFFICE</div><h1>Decisions, made clearer.</h1><p>Revenue, bestsellers and stock movement in one place.</p></div>
-    <div class="browser report-browser"><div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="url">sales report</span></div><div class="view"><img src="../screenshots/13-laporan.png" alt="Sales report"></div></div>
-    <div class="browser stock-browser"><div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="url">inventory management</span></div><div class="view"><img src="../screenshots/12-stok.png" alt="Inventory management"></div></div>
-    <div class="caption c1">Know what sells.<small>Daily revenue and top products.</small></div><div class="caption c2">Keep stock in check.<small>Adjustments with an audit trail.</small></div>
-    <div class="rule"></div><div class="footer">KEDAI TUUT POS / PRODUCT CASE STUDY</div>
+  <section class="art" id="operations">
+    <header class="masthead"><span>Kedai Tuut POS</span><span>Back office</span></header>
+    <div class="heading"><h1>Sales <em>&amp;</em> stock.</h1><p>See what sells, adjust stock and track inventory movements.</p></div>
+    <div class="stage ops-stage arc">
+      <div class="ops-panel sales">
+        <h2>Sales reporting</h2>
+        <div class="crop" data-crop="sales"></div>
+        <p>Daily revenue, completed transactions and bestselling items.</p>
+      </div>
+      <div class="ops-divider"></div>
+      <div class="ops-panel inventory">
+        <h2>Stock history</h2>
+        <div class="crop" data-crop="stock"></div>
+        <p>Review sales, incoming stock and manual adjustments with the staff member’s name.</p>
+      </div>
+    </div>
+    <footer class="footline"><span>Admin workspace</span><span>Printable reports · Inventory movements</span></footer>
   </section>
 
-  <section class="canvas dribbble dark" id="kitchen">
-    <div class="grain"></div>
-    <div class="heading"><div class="kicker">04 / KITCHEN DISPLAY</div><h1>Orders move.<br>Teams stay in sync.</h1><p>Live tickets, item notes and a clear path to “ready”.</p></div>
-    <div class="browser kitchen-browser"><div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="url">kedai-tuut-pos / kitchen display</span></div><div class="view"><img src="../screenshots/04-antrean-dapur.png" alt="Kitchen queue"></div></div>
-    <div class="footer"><span class="chip">QR + POS in one queue</span><span class="chip">Auto refresh</span><span class="chip">Ready to serve</span></div>
+  <section class="art" id="kitchen">
+    <header class="masthead"><span>Kedai Tuut POS</span><span>Kitchen display</span></header>
+    <div class="heading"><h1>Every order <em>in one queue.</em></h1><p>Kitchen staff can see incoming orders and what to prepare.</p></div>
+    <div class="stage kitchen-stage arc">
+      <div class="framed kitchen-display"><div class="crop" data-crop="kitchen"></div></div>
+      <aside class="kitchen-notes">
+        <div><h2>One live queue</h2><p>Table and takeaway tickets refresh automatically.</p></div>
+        <div><h2>Options and notes</h2><p>See customizations and special requests on the ticket.</p></div>
+        <div><h2>Ready to serve</h2><p>Mark a ticket ready when preparation is done.</p></div>
+      </aside>
+    </div>
+    <footer class="footline"><span>Kitchen display system</span><span>Live tickets · Dine in · Takeaway</span></footer>
   </section>
 
-  <section class="canvas square dark" id="linkedin-post">
-    <div class="grain"></div>
-    <div class="post-top"><div class="brand"><i class="brand-mark"></i>KEDAI TUUT</div><div class="meta">PROJECT SPOTLIGHT</div></div>
-    <h1>Kedai Tuut <span>POS.</span></h1><div class="post-sub">QR ordering × POS × Kitchen × Analytics</div>
-    <div class="browser post-browser"><div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="url">a connected café workflow</span></div><div class="view"><img src="../screenshots/03-kasir-pos.png" alt="Cashier POS"></div></div>
-    <div class="phone post-phone"><div class="screen"><img src="../screenshots/05-menu-pelanggan.png" alt="Mobile menu"></div></div>
-    <div class="post-footer"><span>SCAN → ORDER → PREPARE → GROW</span><span class="byline">BY EKA YAHYA</span></div>
+  <section class="art" id="linkedin-post">
+    <header class="masthead"><span>Proyek pengembangan web</span><span>Eka Yahya</span></header>
+    <h1>Kedai Tuut <em>POS</em></h1>
+    <p class="post-deck">Aplikasi kasir dan pemesanan lewat QR untuk operasional kedai.</p>
+    <div class="stage post-stage arc">
+      <div class="desktop"><div class="chrome"><i></i><i></i><i></i></div><div class="screen" data-screen="pos"></div></div>
+      <div class="phone"><div class="screen" data-screen="menu"></div></div>
+    </div>
+    <footer class="footline"><span>QR meja · Kasir · Dapur · Laporan penjualan</span><span>PHP · MySQL · JavaScript</span></footer>
   </section>
 
-  <section class="canvas banner dark" id="linkedin-banner">
-    <div class="grain"></div><div class="accent"></div>
-    <div class="copy"><div class="meta">WEB DEVELOPER / PORTFOLIO</div><h1>Eka Yahya</h1><p>Building useful tools for real-world workflows.</p><div class="skills"><span>POS SYSTEMS</span><span>QR ORDERING</span><span>BUSINESS TOOLS</span></div></div>
-    <div class="browser banner-browser"><div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="view"><img src="../screenshots/02-dashboard-admin.png" alt="Admin dashboard"></div></div>
+  <section class="art" id="linkedin-banner">
+    <div class="banner-ring"></div>
+    <div class="banner-rule"></div>
+    <div class="banner-copy"><h1>Eka Yahya</h1><p>Web Developer</p><p class="stack">PHP · MySQL · JavaScript</p></div>
+    <div class="banner-showcase arc">
+      <div class="desktop"><div class="chrome"><i></i><i></i><i></i></div><div class="screen" data-screen="pos"></div></div>
+      <div class="phone"><div class="screen" data-screen="menu"></div></div>
+    </div>
   </section>
 </body>
 </html>

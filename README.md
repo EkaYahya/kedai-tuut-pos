@@ -6,11 +6,11 @@
 
 **PHP 8.2+ · MySQL/MariaDB · Vanilla JavaScript · CSS murni · PWA**
 
-[![Dashboard Kedai Tuut POS](docs/screenshots/02-dashboard-admin.png)](docs/screenshots/02-dashboard-admin.png)
+[![Kedai Tuut POS: tampilan kasir dan pemesanan QR meja](docs/portfolio/dribbble-01-cover.png)](docs/portfolio/README.md)
 
-<sub>Seluruh screenshot memakai data demo sintetis. Klik gambar untuk melihat ukuran penuh.</sub>
+<sub>Visual portofolio memakai screenshot aplikasi dan ilustrasi foto menu. Seluruh screenshot memakai data demo sintetis.</sub>
 
-**Untuk berbagi proyek:** [lihat paket gambar Dribbble dan LinkedIn](docs/portfolio/README.md).
+[Galeri Dribbble dan LinkedIn](docs/portfolio/README.md) · [Screenshot dashboard admin](docs/screenshots/02-dashboard-admin.png)
 
 ## Yang bisa dilihat di proyek ini
 
