@@ -1,0 +1,15 @@
+/vendor/
+/composer.phar
+/config/config.php
+/config/config.exp.php
+/storage/
+/kedai-tuut-pos.zip
+/kedai_tuut_db.sql
+/.demo-db/
+/.demo-edge/
+/.demo-chrome/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+

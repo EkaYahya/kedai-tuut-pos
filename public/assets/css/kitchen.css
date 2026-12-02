@@ -1,0 +1,171 @@
+body {
+    min-height: 100vh;
+    color: #f7f7fb;
+    background: #111225;
+}
+
+.kds-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    min-height: 76px;
+    padding: 0.85rem 1.4rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--navy-900);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.kds-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.kds-brand img {
+    width: 48px;
+    height: 48px;
+    padding: 3px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 6px;
+}
+
+.kds-brand h1 { margin: 0; color: #fff; font-size: 1.08rem; }
+
+.kds-brand span {
+    display: flex;
+    margin-top: 0.25rem;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(255, 255, 255, 0.52);
+    font-size: 0.72rem;
+}
+
+.kds-brand span::before {
+    width: 7px;
+    height: 7px;
+    background: #45d49e;
+    border-radius: 50%;
+    content: "";
+}
+
+.kds-header-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+.kds-clock {
+    min-width: 82px;
+    padding: 0.5rem 0.7rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    font-size: 1.05rem;
+    font-weight: 850;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+.kds-header .btn-secondary {
+    color: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.13);
+}
+
+.kds-main {
+    height: calc(100dvh - 76px);
+    padding: 1.25rem;
+    overflow-y: auto;
+}
+
+.ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    align-items: start;
+    gap: 1rem;
+}
+
+.ticket {
+    overflow: hidden;
+    background: #191a3a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.ticket-header {
+    display: flex;
+    min-height: 58px;
+    padding: 0.85rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.075);
+    border-left: 4px solid var(--orange-500);
+}
+
+.ticket-header h3 { color: #fff; }
+
+.ticket-header.urgent {
+    background: rgba(198, 56, 56, 0.3);
+    border-left-color: #ff6969;
+}
+
+.ticket-meta {
+    padding: 0.55rem 1rem;
+    color: rgba(255, 255, 255, 0.55);
+    background: rgba(0, 0, 0, 0.13);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+}
+
+.ticket-meta strong { color: #fff; }
+.ticket-body { padding: 0.4rem 1rem 0.8rem; }
+
+.ticket-item {
+    display: flex;
+    margin-bottom: 0;
+    padding: 0.8rem 0;
+    justify-content: space-between;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+    font-size: 0.94rem;
+}
+
+.ticket-item:last-child { border-bottom: 0; }
+.ticket-options { margin: 0.3rem 0 0 1.25rem; color: rgba(255, 255, 255, 0.55); font-size: 0.75rem; }
+.ticket-note { margin-top: 0.35rem; color: #ffc25f; font-size: 0.76rem; font-weight: 700; }
+
+.ticket-footer {
+    padding: 0.85rem 1rem 1rem;
+    background: rgba(0, 0, 0, 0.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ticket-footer .btn { min-height: 48px; }
+
+.kds-empty {
+    display: flex;
+    min-height: 55vh;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: rgba(255, 255, 255, 0.52);
+    text-align: center;
+}
+
+.kds-empty::before {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .kds-header { min-height: 68px; padding: 0.65rem 0.85rem; }
+    .kds-brand img { width: 42px; height: 42px; border-radius: 5px; }
+    .kds-brand h1 { font-size: 0.94rem; }
+    .kds-brand span { display: none; }
+    .kds-clock { min-width: 68px; font-size: 0.92rem; }
+    .kds-header .btn { min-height: 38px; padding-inline: 0.7rem; }
+    .kds-main { height: calc(100dvh - 68px); padding: 0.85rem; }
+    .ticket-grid { grid-template-columns: 1fr; gap: 0.85rem; }
+}
