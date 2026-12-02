@@ -10,6 +10,8 @@
 
 <sub>Seluruh screenshot memakai data demo sintetis. Klik gambar untuk melihat ukuran penuh.</sub>
 
+**Untuk berbagi proyek:** [lihat paket gambar Dribbble dan LinkedIn](docs/portfolio/README.md).
+
 ## Yang bisa dilihat di proyek ini
 
 | Area | Kemampuan utama | Layar |
